@@ -1,6 +1,7 @@
 """Measure GPT-2 Small year-span behavior and final-position MLP patch effects."""
 import argparse
 import csv
+import re
 from pathlib import Path
 
 import torch
@@ -34,11 +35,13 @@ def run(args):
     if any(len(ids) != 1 for ids in suffix_tokens):
         raise ValueError("Every output suffix must tokenize as one token.")
     year_ids = torch.tensor([ids[0] for ids in suffix_tokens], device=args.device)
-    prompt = PROMPT if args.variant == "writeup" else PROMPT.replace(" to 17", " to the year 17")
+    prompt = PROMPT.replace("The war ", f"The {args.noun} ")
+    if args.variant == "published-graph":
+        prompt = prompt.replace(" to 17", " to the year 17")
     bos = [] if args.variant == "writeup" else [tokenizer.bos_token_id]
     control_ids = bos + tokenizer.encode(prompt.format(year=1))
     rows = []
-    for years in torch.arange(args.start, args.end + 1).split(args.batch_size):
+    for years in torch.arange(args.start, args.end + 1, args.step).split(args.batch_size):
         encoded = [bos + tokenizer.encode(prompt.format(year=year)) for year in years.tolist()]
         for year, ids in zip(years.tolist(), encoded, strict=True):
             differing = [i for i, (a, b) in enumerate(zip(ids, control_ids)) if a != b]
@@ -138,11 +141,15 @@ if __name__ == "__main__":
     parser.add_argument("--start", type=int, default=2)
     parser.add_argument("--end", type=int, default=98)
     parser.add_argument("--variant", choices=["writeup", "published-graph"], default="writeup")
+    parser.add_argument("--noun", default="war", help="Event noun in the year-span template.")
+    parser.add_argument("--step", type=int, default=1, help="Stride between tested start years.")
     parser.add_argument("--clean-only", action="store_true")
     parser.add_argument("--output", type=Path, default=Path("baseline.csv"))
     args = parser.parse_args()
     if not (2 <= args.start <= args.end <= 98):
         parser.error("Require 2 <= start <= end <= 98.")
-    if min(args.threads, args.batch_size) < 1:
-        parser.error("Threads and batch size must be positive.")
+    if min(args.threads, args.batch_size, args.step) < 1:
+        parser.error("Threads, batch size, and step must be positive.")
+    if not re.fullmatch(r"[a-z]+", args.noun):
+        parser.error("Require a single lowercase English word for --noun.")
     run(args)

@@ -56,6 +56,10 @@ on direct edges into the exported logits. This is a graph-export statistic
 for a single prompt and depends on the selected edges. It is distinct
 from the paper's graph scores and from intervention effects.
 
+## Test new prompt wording
+
+See [the 24-year prompt-wording check](experiments/prompt-wording/README.md) for a matched comparison of “war,” “festival,” and “trial.” This tests transfer of the patching baseline, not the graph ranking.
+
 ## Generate a new graph
 
 Use a GPU and a separate virtual environment for the tracer. This command is
