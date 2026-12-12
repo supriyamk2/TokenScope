@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TokenScope · GPT-2 Intervention Explorer</title>
+<meta name="description" content="See which internal interventions change GPT-2 Small's answer to a year-comparison task.">
+<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap mast"><a href="./" class="brand"><span class="mark" aria-hidden="true">◉</span> TokenScope</a><span class="edition">RESEARCH PROTOTYPE · V0.1</span></header>
+<main class="wrap">
+<section class="hero"><p class="kicker">MECHANISTIC INTERPRETABILITY / GPT-2 SMALL</p>
+<h1>Which layer changes<br><em>the answer?</em></h1>
+<p>Change one internal signal at a time and see how GPT-2’s preference for later years shifts. Explore measured results from <strong>97 start years</strong> for each of two prompt templates.</p>
+</section>
+<section class="lab" aria-labelledby="explorer">
+<div class="lab-head"><div><p class="kicker">INTERVENTION EXPLORER</p><h2 id="explorer">Explore the comparison</h2></div><span class="badge">Recorded model runs</span></div>
+<div class="controls"><label>Prompt template<select id="variant"><option value="writeup">Write-up (no BOS token)</option><option value="published">Published graph (with BOS token)</option></select></label>
+<label for="year">Start year <output id="yearValue" for="year">1711</output><input type="range" id="year" min="2" max="98" value="11"></label></div>
+<p id="prompt" class="prompt"></p>
+<div class="stats" aria-live="polite"><div><span>Original score</span><strong id="clean">—</strong></div><div><span>1701 donor score</span><strong id="donor">—</strong></div><div><span>Sharpness at cutoff</span><strong id="sharp">—</strong></div></div>
+<div class="chart-title"><div><h3>What changes after a patch?</h3><p>Original score minus patched score. A positive bar means the patch weakened the model’s preference for valid later years.</p></div><label class="sort">Sort layers<select id="sort"><option value="layer">Layer order</option><option value="impact">Largest absolute effect</option></select></label></div>
+<div class="axis" aria-hidden="true"><span id="lowAxis"></span><span>0</span><span id="highAxis"></span></div>
+<div id="bars" class="bars" aria-label="Effect by MLP layer"></div>
+<p id="detail" class="detail" aria-live="polite"></p>
+<button class="download" id="download" type="button">Download this comparison (.csv)</button>
+<noscript><p>Enable JavaScript to explore the recorded comparisons.</p></noscript>
+</section>
+<section class="method"><p class="kicker">READING THE RESULTS</p><h2>What a patch tells you</h2>
+<div class="notes"><article><h3>One change at a time</h3><p>For one layer, replace its final-token MLP output with the same output from the 1701 prompt, then rescore the original prompt. The two templates differ in wording and whether a beginning-of-sequence (BOS) token is present.</p></article>
+<article><h3>How the score works</h3><p>The score is probability mass on later two-digit years minus mass on earlier or equal years. Sharpness compares just the suffixes immediately after and before the start year. The donor is scored with the selected start year as its cutoff.</p></article>
+<article><h3>What remains untested</h3><p>These are measured interventions on a narrow GPT-2 Small task. They do not show that an attribution graph predicts effects on new prompts, or that the approach generalizes to multimodal models.</p></article></div>
+</section>
+</main><footer class="wrap footer"><span>TokenScope / GPT-2 greater-than baseline</span><a href="https://github.com/supriyamk2/TokenScope">Source on GitHub</a></footer>
+</body></html>

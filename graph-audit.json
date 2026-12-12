@@ -1,0 +1,30 @@
+{
+  "prompt": "The war lasted from the year 1711 to the year 17",
+  "prompt_tokens": [
+    "<|endoftext|>",
+    "The",
+    " war",
+    " lasted",
+    " from",
+    " the",
+    " year",
+    " 17",
+    "11",
+    " to",
+    " the",
+    " year",
+    " 17"
+  ],
+  "nodes_by_type": {
+    "cross layer transcoder": 106,
+    "logit": 10,
+    "embedding": 12,
+    "mlp reconstruction error": 32
+  },
+  "edge_count": 4846,
+  "absolute_direct_logit_edge_weight_by_source_type": {
+    "cross layer transcoder": 7.170873632101575,
+    "embedding": 0.6392619907273911,
+    "mlp reconstruction error": 2.163172862288775
+  }
+}
