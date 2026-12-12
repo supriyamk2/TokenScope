@@ -7,11 +7,20 @@
 <link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
 </head>
 <body>
-<header class="wrap mast"><a href="./" class="brand"><span class="mark" aria-hidden="true">◉</span> TokenScope</a><span class="edition">RESEARCH PROTOTYPE · V0.1</span></header>
+<header class="wrap mast"><a href="./" class="brand"><span class="mark" aria-hidden="true">◉</span> TokenScope</a><span class="edition">RESEARCH PROTOTYPE · V0.2</span></header>
 <main class="wrap">
 <section class="hero"><p class="kicker">MECHANISTIC INTERPRETABILITY / GPT-2 SMALL</p>
 <h1>Which layer changes<br><em>the answer?</em></h1>
 <p>Change one internal signal at a time and see how GPT-2’s preference for later years shifts. Explore measured results from <strong>97 start years</strong> for each of two prompt templates.</p>
+</section>
+<section class="lab sweep" aria-labelledby="sweep">
+<div class="lab-head"><div><p class="kicker">ACROSS ALL 97 YEARS</p><h2 id="sweep">The same four layers rose to the top</h2></div><span class="badge">Two prompt templates</span></div>
+<p>Layers <strong id="topLayers">9, 10, 8 and 11</strong> had the largest average patch effects in both templates. The table ranks layers by mean absolute effect across start years 1702–1798. That measures how much a patch changed the score, in either direction.</p>
+<details id="summaryToggle"><summary>Compare all 12 layers</summary>
+<table id="summaryTable"><caption>Mean absolute change in score, with rank in each template</caption><thead><tr><th scope="col">Layer</th><th scope="col">Write-up</th><th scope="col">Published graph prompt</th></tr></thead><tbody id="summaryRows"></tbody></table>
+</details>
+<p class="boundary"><strong>Scope:</strong> This is a descriptive result on two versions of one task. The published graph prompt is a template, not a graph-based ranking. The next test is to compare graph predictions with a simple late-layer ranking on held-out prompts.</p>
+<a href="#explorer">Explore one year at a time</a>
 </section>
 <section class="lab" aria-labelledby="explorer">
 <div class="lab-head"><div><p class="kicker">INTERVENTION EXPLORER</p><h2 id="explorer">Explore the comparison</h2></div><span class="badge">Recorded model runs</span></div>

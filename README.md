@@ -1,10 +1,12 @@
 # TokenScope
 
-**Version 0.1 — GPT-2 Small intervention explorer.** Does a circuit diagram tell us which changes actually matter? This release establishes the measured activation-patching baseline for that question. Testing attribution-graph predictions on held-out prompts, and extending to multimodal models, are future work.
+**Version 0.2 — GPT-2 Small intervention explorer.** Does a circuit diagram tell us which changes actually matter? This release establishes the measured activation-patching baseline for that question. Testing attribution-graph predictions on held-out prompts, and extending to multimodal models, are future work.
 
 ### Explore the recorded runs
 
-Open the [private hosted explorer](https://tokenscope.brave-skink-9516.chatgpt.site) or open `site/index.html` locally in a browser. Switch prompt templates, scrub through start years, inspect the effect of patching each MLP layer, or export the selected comparison as CSV. The app loads recorded results locally and does not call a model.
+Open the [original hosted explorer](https://tokenscope.brave-skink-9516.chatgpt.site) or open `site/index.html` locally for this version. The cross-year table compares mean absolute effects and ranks across the two prompt templates. These statistics summarize the existing sweeps; no new model inference is involved. Switch prompt templates, scrub through start years, inspect the effect of patching each MLP layer, or export the selected comparison as CSV. The app loads recorded results locally and does not call a model.
+
+For static deployment, publish only the `site/` directory with no build command. It contains the explorer and its recorded data, not the experiment source.
 
 The two baseline CSVs and graph-audit summary are included below alongside the runnable experiment scripts.
 
